@@ -1,0 +1,65 @@
+rules_version = '2';
+
+// Regras do Firestore da Patas e Focinhos.
+// - Só a equipe (doutora e secretária, com documento em /usuarios) acessa os dados.
+// - A doutora é a única que altera configurações, bloqueios, prontuários, documentos e a equipe.
+// - Tutores NÃO acessam o Firestore: o chatbot e a página pública passam pela api (firebase-admin),
+//   que ignora estas regras.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() {
+      return request.auth != null;
+    }
+    function equipe() {
+      return logado() && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));
+    }
+    function doutora() {
+      return equipe()
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.papel == 'doutora';
+    }
+
+    match /usuarios/{uid} {
+      allow read: if equipe() || (logado() && request.auth.uid == uid);
+      allow write: if doutora();
+    }
+
+    match /config/{doc} {
+      allow read: if equipe();
+      allow write: if doutora();
+    }
+
+    match /bloqueios/{id} {
+      allow read: if equipe();
+      allow write: if doutora();
+    }
+
+    match /prontuarios/{id} {
+      allow read: if equipe();
+      allow write: if doutora();
+    }
+
+    match /documentos/{id} {
+      allow read: if equipe();
+      allow write: if doutora();
+    }
+
+    match /tutores/{id} {
+      allow read, write: if equipe();
+    }
+    match /pets/{id} {
+      allow read, write: if equipe();
+    }
+    match /agendamentos/{id} {
+      allow read, write: if equipe();
+    }
+    match /slots/{id} {
+      allow read, write: if equipe();
+    }
+    match /solicitacoes/{id} {
+      allow read, write: if equipe();
+    }
+    match /conversas/{telefone} {
+      allow read, write: if equipe();
+    }
+  }
+}

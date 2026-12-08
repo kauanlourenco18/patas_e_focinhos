@@ -1,0 +1,17 @@
+# HTTPS automático (Let's Encrypt). Os domínios vêm do .env (N8N_HOST e API_HOST)
+# e precisam apontar (registro DNS tipo A) para o IP da VPS.
+
+{$N8N_HOST} {
+	reverse_proxy n8n:5678
+}
+
+# Só a rota pública da página do tutor fica exposta; o resto da api é interno (n8n -> api).
+{$API_HOST} {
+	@publico path /publico/* /saude
+	handle @publico {
+		reverse_proxy api:3000
+	}
+	handle {
+		respond "Não encontrado" 404
+	}
+}

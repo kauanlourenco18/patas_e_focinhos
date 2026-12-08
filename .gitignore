@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+web/.env
+.firebaserc
+.firebase/
+infra/firebase-service-account.json
+*service-account*.json
+*.log
+.DS_Store
