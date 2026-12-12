@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { useUsuario } from '../contexto.jsx';
 import { dados } from '../dados/index.js';
 import { Campo } from '../componentes/Modal.jsx';
+import { Pata } from '../componentes/Icones.jsx';
 
 export default function Login() {
   const usuario = useUsuario();
@@ -30,7 +31,7 @@ export default function Login() {
     <div className="login-pagina">
       <form className="login vidro" onSubmit={enviar}>
         <div className="marca">
-          <div className="marca-icone">🐾</div>
+          <div className="marca-icone"><Pata /></div>
           <div>
             <strong>Patas e Focinhos</strong>
             <span>Painel da clínica</span>

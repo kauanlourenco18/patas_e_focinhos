@@ -7,7 +7,8 @@ import { horariosLivres, agoraNoFuso, formataData } from '@shared/horarios.js';
 import Modal, { Campo } from './Modal.jsx';
 import { dados } from '../dados/index.js';
 import { useAviso, useColecao, useConfig, useUsuario } from '../contexto.jsx';
-import { dataLonga, emojiEspecie, formataTelefone, gerarToken, linkWhatsApp, normalizaTelefone } from '../util.js';
+import { dataLonga, formataTelefone, gerarToken, linkWhatsApp, normalizaTelefone } from '../util.js';
+import { IconeEspecie } from './Icones.jsx';
 
 export function TagStatus({ status }) {
   const s = STATUS[status] || STATUS.agendado;
@@ -164,7 +165,7 @@ export function NovoAgendamentoModal({ inicial = {}, aoFechar }) {
                 <option value="">Selecione…</option>
                 {petsDoTutor.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {emojiEspecie(p.especie)} {p.nome}
+                    {p.nome} ({p.especie})
                   </option>
                 ))}
               </select>
@@ -395,7 +396,7 @@ export function AgendamentoModal({ agendamento: a, aoFechar }) {
 
   return (
     <Modal
-      titulo={`${emojiEspecie(a.petEspecie)} ${a.petNome} · ${a.servicoNome}`}
+      titulo={<><IconeEspecie especie={a.petEspecie} size={20} /> {a.petNome} · {a.servicoNome}</>}
       subtitulo={`${dataLonga(a.data)} às ${a.hora} · ${a.duracaoMin} min`}
       aoFechar={aoFechar}
       largo

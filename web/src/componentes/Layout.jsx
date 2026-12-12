@@ -4,6 +4,7 @@ import { useColecao, useUsuario } from '../contexto.jsx';
 import { dados } from '../dados/index.js';
 import { PAPEIS } from '@shared/constantes.js';
 import { iniciais } from '../util.js';
+import { Pata } from './Icones.jsx';
 
 const ABERTAS = [['status', '==', 'aberta']];
 
@@ -24,7 +25,7 @@ export default function Layout() {
     <div className="app">
       <aside className="lateral vidro">
         <div className="marca">
-          <div className="marca-icone">🐾</div>
+          <div className="marca-icone"><Pata /></div>
           <div>
             <strong>Patas e Focinhos</strong>
             <span>Painel da clínica</span>

@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, Search } from 'lucide-react';
 import { useColecao } from '../contexto.jsx';
 import { TutorModal } from '../componentes/Formularios.jsx';
-import { emojiEspecie, formataTelefone } from '../util.js';
+import { formataTelefone } from '../util.js';
+import { IconeEspecie } from '../componentes/Icones.jsx';
 
 const semAcento = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -67,9 +68,13 @@ export default function Tutores() {
                   </td>
                   <td>{formataTelefone(t.telefone)}</td>
                   <td>
-                    {petsDe(t.id)
-                      .map((p) => `${emojiEspecie(p.especie)} ${p.nome}`)
-                      .join('   ') || '—'}
+                    {petsDe(t.id).length
+                      ? petsDe(t.id).map((p) => (
+                          <span key={p.id} className="pet-nome">
+                            <IconeEspecie especie={p.especie} /> {p.nome}
+                          </span>
+                        ))
+                      : '—'}
                   </td>
                   <td>
                     <span className="tag">{t.origem === 'chatbot' ? 'WhatsApp' : 'Painel'}</span>

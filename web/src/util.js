@@ -1,6 +1,5 @@
 import { formataData } from '@shared/horarios.js';
 
-export const emojiEspecie = (e) => ({ Cão: '🐶', Gato: '🐱' })[e] || '🐾';
 
 export const iniciais = (nome = '') =>
   nome

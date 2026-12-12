@@ -6,7 +6,8 @@ import { useAviso, useColecao } from '../contexto.jsx';
 import { dados } from '../dados/index.js';
 import { AgendamentoModal, ConcluirModal } from '../componentes/Agendamentos.jsx';
 import { NavSemana, useSemana } from './Agenda.jsx';
-import { emojiEspecie, linkWhatsApp, ordenaAgendamentos } from '../util.js';
+import { linkWhatsApp, ordenaAgendamentos } from '../util.js';
+import { IconeEspecie } from '../componentes/Icones.jsx';
 
 export default function Kanban() {
   const semana = useSemana();
@@ -85,7 +86,7 @@ export default function Kanban() {
                     {a.origem === 'chatbot' && <span className="tag">WhatsApp</span>}
                   </div>
                   <h4>
-                    {emojiEspecie(a.petEspecie)} {a.petNome}
+                    <IconeEspecie especie={a.petEspecie} /> {a.petNome}
                   </h4>
                   <div className="linha">
                     <Stethoscope size={14} /> {a.servicoNome}

@@ -40,7 +40,7 @@ export default function Solicitacoes() {
       <div className="vidro painel">
         <h3 style={{ marginBottom: 10 }}>Aguardando ({abertas.length})</h3>
         {todas === null && <div className="carregando">Carregando…</div>}
-        {todas && abertas.length === 0 && <div className="vazio">Ninguém aguardando. 🎉</div>}
+        {todas && abertas.length === 0 && <div className="vazio">Ninguém aguardando.</div>}
         <div className="linha-tempo">
           {abertas.map((s) => (
             <div key={s.id} className="registro" style={s.motivo === 'Emergência' ? { borderLeft: '4px solid var(--vermelho)' } : undefined}>

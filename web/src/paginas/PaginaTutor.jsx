@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { MapPin, Phone, CalendarCheck } from 'lucide-react';
 import { dados } from '../dados/index.js';
-import { dataLonga, emojiEspecie } from '../util.js';
+import { dataLonga } from '../util.js';
+import { Pata, IconeEspecie } from '../componentes/Icones.jsx';
 
 export default function PaginaTutor() {
   const { token } = useParams();
@@ -31,7 +32,7 @@ export default function PaginaTutor() {
   return (
     <div className="tutor-pagina">
       <div className="marca">
-        <div className="marca-icone">🐾</div>
+        <div className="marca-icone"><Pata /></div>
         <div>
           <strong>{info.clinica.nome}</strong>
           <span>Resumo do atendimento</span>
@@ -40,7 +41,7 @@ export default function PaginaTutor() {
 
       <div className="vidro painel">
         <div className="perfil-topo">
-          <div className="pet-avatar">{emojiEspecie(info.pet.especie)}</div>
+          <div className="pet-avatar"><IconeEspecie especie={info.pet.especie} size={28} /></div>
           <div>
             <h1>{info.pet.nome}</h1>
             <p style={{ color: 'var(--texto-2)' }}>

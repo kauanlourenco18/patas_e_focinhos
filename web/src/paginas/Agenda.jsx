@@ -4,7 +4,7 @@ import { DIAS_SEMANA_CURTO, STATUS } from '@shared/constantes.js';
 import { agoraNoFuso, inicioDaSemana, somaDias, diaDaSemana, paraMin, paraHora, bloqueado } from '@shared/horarios.js';
 import { useColecao, useConfig } from '../contexto.jsx';
 import { AgendamentoModal, NovoAgendamentoModal } from '../componentes/Agendamentos.jsx';
-import { emojiEspecie } from '../util.js';
+import { IconeEspecie } from '../componentes/Icones.jsx';
 
 export function useSemana() {
   const [inicio, setInicio] = useState(() => inicioDaSemana(agoraNoFuso().data));
@@ -132,7 +132,7 @@ export default function Agenda() {
                 title={`${a.hora} · ${a.petNome} (${a.tutorNome}) · ${a.servicoNome} · ${STATUS[a.status]?.nome}`}
               >
                 <strong>
-                  {emojiEspecie(a.petEspecie)} {a.petNome}
+                  <IconeEspecie especie={a.petEspecie} size={13} /> {a.petNome}
                 </strong>
                 <span>
                   {a.hora} · {a.servicoNome}

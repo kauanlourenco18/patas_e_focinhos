@@ -7,7 +7,8 @@ import { dados } from '../dados/index.js';
 import Modal, { Campo } from '../componentes/Modal.jsx';
 import { PetModal } from '../componentes/Formularios.jsx';
 import { AgendamentoModal, TagStatus } from '../componentes/Agendamentos.jsx';
-import { dataCurta, emojiEspecie, formataTelefone, idade, ordenaAgendamentos } from '../util.js';
+import { dataCurta, formataTelefone, idade, ordenaAgendamentos } from '../util.js';
+import { IconeEspecie } from '../componentes/Icones.jsx';
 
 export const TIPOS_DOCUMENTO = {
   receita: { nome: 'Receita', modelo: 'USO VETERINÁRIO\n\n1. Medicamento ______ — dose ______ — via ______\n   Tomar/aplicar de ___ em ___ horas por ___ dias.\n\n' },
@@ -165,7 +166,7 @@ export default function PetDetalhe() {
 
       <div className="vidro painel">
         <div className="perfil-topo">
-          <div className="pet-avatar">{emojiEspecie(pet.especie)}</div>
+          <div className="pet-avatar"><IconeEspecie especie={pet.especie} size={28} /></div>
           <div>
             <h1>{pet.nome}</h1>
             <p className="sub" style={{ color: 'var(--texto-2)' }}>

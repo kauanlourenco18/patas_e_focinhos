@@ -269,3 +269,8 @@ a { color: var(--primaria); text-decoration: none; }
   .nav-item span { display: none; }
   .busca input { min-width: 0; width: 100%; }
 }
+
+/* Ícones SVG */
+.icone-especie { vertical-align: -0.18em; flex-shrink: 0; }
+.icone-marca { color: var(--texto-2); }
+.pet-nome { display: inline-block; margin-right: 14px; white-space: nowrap; }

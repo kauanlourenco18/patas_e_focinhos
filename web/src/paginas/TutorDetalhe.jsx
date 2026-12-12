@@ -5,7 +5,8 @@ import { formataData } from '@shared/horarios.js';
 import { useColecao, useDocumento } from '../contexto.jsx';
 import { PetModal, TutorModal } from '../componentes/Formularios.jsx';
 import { AgendamentoModal, TagStatus } from '../componentes/Agendamentos.jsx';
-import { emojiEspecie, formataTelefone, idade, iniciais, linkWhatsApp, ordenaAgendamentos } from '../util.js';
+import { formataTelefone, idade, iniciais, linkWhatsApp, ordenaAgendamentos } from '../util.js';
+import { IconeEspecie } from '../componentes/Icones.jsx';
 
 export default function TutorDetalhe() {
   const { id } = useParams();
@@ -81,7 +82,7 @@ export default function TutorDetalhe() {
       <div className="lista-cards">
         {ativos.map((p) => (
           <Link key={p.id} to={`/pets/${p.id}`} className="vidro painel" style={{ color: 'inherit', display: 'flex', gap: 14, alignItems: 'center' }}>
-            <div className="pet-avatar">{emojiEspecie(p.especie)}</div>
+            <div className="pet-avatar"><IconeEspecie especie={p.especie} size={22} /></div>
             <div>
               <h3>{p.nome}</h3>
               <p style={{ color: 'var(--texto-2)', fontSize: '0.86rem' }}>
@@ -107,7 +108,7 @@ export default function TutorDetalhe() {
                     {formataData(a.data)} · {a.hora}
                   </td>
                   <td>
-                    {emojiEspecie(a.petEspecie)} {a.petNome}
+                    <IconeEspecie especie={a.petEspecie} /> {a.petNome}
                   </td>
                   <td>{a.servicoNome}</td>
                   <td>
